@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://kit.fontawesome.com/5005d797b6.js" crossorigin="anonymous"></script>
+
+  <title>Document</title>
+  <style>
+    * {
+      padding: 0%;
+      margin: 0;
+      box-sizing: border-box;
+
+
+      font-family: "Rubik", sans-serif;
+      font-optical-sizing: auto;
+      font-weight: 600;
+      font-style: normal;
+
+
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 20px;
+      overflow: hidden;
+
+    }
+
+    .container {
+      /* cursor: pointer; */
+
+      width: 27vw;
+      height: 85vh;
+      /* height: 97vh; */
+      margin: 50px;
+      /* padding: 50px; */
+      border: 5px solid whitesmoke;
+      /* box-shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px; */
+      box-shadow: rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 56px, rgba(17, 17, 26, 0.1) 0px 24px 80px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      /* align-items: center; */
+      overflow: hidden;
+    }
+
+    img {
+      width: 26vw;
+      height: 60vh;
+      padding: 5vw;
+    }
+
+    #photo {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 39px;
+    }
+
+    button {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      color: white;
+      background-color: black;
+    }
+
+    #button {
+      text-align: center;
+
+    }
+
+    i {
+      font-size: 2rem;
+      padding: 5%;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div id="home">
+      <a href="home.html"><i class="fa-solid fa-house"></i></a>
+    </div>
+    <h1>HELP</h1>
+    <div id="photo">
+      <img src="./assets/images/1.png">
+      <img src="./assets/images/2.png">
+      <img src="./assets/images/3.png">
+      <img src="./assets/images/4.png">
+
+
+    </div>
+    <div id="button">
+      <button id="backBtn" onclick="back()"><i class="fa-solid fa-arrow-left"></i></button>
+      <button id="nextBtn" onclick="next()"><i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+  </div>
+  <script>
+    let backbut = document.getElementById("backBtn");
+    let nextbut = document.getElementById("nextBtn");
+    let box = document.querySelector("#photo");
+    let position = 0;
+    function back() {
+        if(position < 0){
+            position += 26;
+            box.style.transform = `translateX(${position}vw)`;
+        }
+        updateButtons();
+    }
+
+    function next() {
+        if(position > -26 * (box.children.length - 1)){
+            position -= 26;
+            box.style.transform = `translateX(${position}vw)`;
+        }
+        updateButtons();
+    }
+
+    function updateButtons(){
+        backbut.disabled = position >= 0;
+        nextbut.disabled = position <= -26 * (box.children.length - 1);
+    }
+
+
+
+  </script>
+
+</body>
+
+</html>

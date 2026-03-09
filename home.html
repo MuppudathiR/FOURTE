@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://kit.fontawesome.com/5005d797b6.js" crossorigin="anonymous"></script>
+    <style>
+        img {
+            width: 250px;
+            height: 250px;
+        
+            cursor: pointer;
+               transition: all 0.3s ease;
+
+        }
+            img:hover{
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+
+           i {
+            color: black;
+        }
+        #help:hover {
+            border-radius: 25px;
+
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+
+        * {
+            padding: 0%;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: "Rubik", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 600;
+            font-style: normal;
+
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+            overflow: hidden;
+
+
+        }
+
+
+        .settingBox {
+            position: absolute;
+        }
+
+        i {
+            font-size: 3em;
+        }
+
+        #container {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            background: linear-gradient(#EB5881 50%, rgb(89, 191, 228) 50%);
+            background-repeat: no-repeat;
+            background-size: cover;
+            width: 27vw;
+            height: 85vh;
+            /* height: 97vh; */
+            margin: 50px;
+            /* padding: 50px; */
+            border: 5px solid whitesmoke;
+            /* box-shadow: rgba(0, 0, 0, 0.15) 0px 5px 15px 0px; */
+            box-shadow: rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 56px, rgba(17, 17, 26, 0.1) 0px 24px 80px;
+            border-radius: 20px;
+            padding-top: 3%;
+        }
+
+
+
+        button {
+            position: absolute;
+            top: 5%;
+            left: 86%;
+            border: none;
+            font-size: 2rem;
+
+        }
+
+        #idea {
+            position: absolute;
+            top: 7%;
+            left: 60%;
+            cursor: pointer;
+
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+
+        <div class="endless">
+            <img id="endless" src="./assets/images/endless.png">
+        </div>
+        <div id="title">
+
+        </div>
+        <div class="timed">
+            <img id="timed" src="./assets/images/timed.png">
+        </div>
+        <div id="idea">
+            <i id="help" class="fa-solid fa-circle-info"></i>
+        </div>
+
+    </div>
+
+
+    <script>
+        let mytitle=document.getElementById("title");
+        let parentElement=document.getElementById("container");
+        let a = document.createElement("h1");
+        a.innerHTML = "";
+        let text = "FOURTE";
+        for (let i = 0; i < text.length; i++) {
+            let span = document.createElement("span");
+            span.innerHTML = text[i];
+            if (i % 2 == 0) {
+                span.style.backgroundColor = "rgb(235, 88, 129)";
+                span.style.padding = "1vw";
+            }
+            else {
+                span.style.backgroundColor = "rgb(89, 191, 228)";
+                span.style.padding = "1vw";
+
+            }
+            a.appendChild(span);
+        }
+        document.getElementById("title").appendChild(a);
+        console.log(a);
+            
+        document.getElementById("endless").onclick = function () {
+            console.log("ENDLESS")
+            let myMode = "game.html?mode=endless";
+            localStorage.setItem("mymode", myMode);
+            localStorage.setItem("gameMode", "endless");
+            window.location.href = myMode ;
+        };
+
+        document.getElementById("timed").onclick = function () {
+                        localStorage.setItem("timeLeft", 180);
+                        localStorage.setItem("score",0);
+                console.log("TIMED")
+            let myMode  = "game.html?mode=timed";
+            localStorage.setItem("mymode", myMode);
+
+            localStorage.setItem("gameMode", 'timed' );
+            window.location.href = myMode ;
+        };
+
+
+
+           
+            let idea=document.getElementById("idea")
+            
+            idea.addEventListener("click",function(){
+                window.location.href="help.html"
+            })
+
+    </script>
+</body>
+
+</html>
